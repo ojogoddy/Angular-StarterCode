@@ -1,0 +1,17 @@
+<section class="hero">
+  <div class="hero__badge animate-fade-in">✅ Ready to Build</div>
+  <h1 class="hero__title animate-fade-in-up">Angular Starter</h1>
+  <p class="hero__subtitle animate-fade-in-up">
+    A scalable, production-ready Angular 19 starter template with best practices baked in.
+  </p>
+
+  <div class="hero__features">
+    @for (feature of features; track feature.title) {
+      <div class="feature-card animate-fade-in-up">
+        <span class="feature-card__icon">{{ feature.icon }}</span>
+        <h3 class="feature-card__title">{{ feature.title }}</h3>
+        <p class="feature-card__desc">{{ feature.description }}</p>
+      </div>
+    }
+  </div>
+</section>

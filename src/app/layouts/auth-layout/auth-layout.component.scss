@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.auth-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-4, 1rem);
+  background: var(--bg-secondary, #f8f9fa);
+}
+
+.auth-layout__card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-8, 2rem);
+  background: var(--bg-primary, #fff);
+  border-radius: var(--radius-xl, 1rem);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-layout__brand {
+  text-align: center;
+  font-size: var(--font-size-2xl, 1.5rem);
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--text-primary, #1a1a2e);
+  margin-bottom: var(--space-8, 2rem);
+}

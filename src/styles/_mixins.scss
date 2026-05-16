@@ -1,0 +1,132 @@
+/* ============================================
+   SCSS Mixins & Utilities
+   ============================================ */
+
+/* ── Responsive Breakpoints ── */
+$breakpoints: (
+  'sm': 576px,
+  'md': 768px,
+  'lg': 992px,
+  'xl': 1200px,
+  'xxl': 1400px,
+);
+
+@mixin breakpoint-up($name) {
+  $value: map-get($breakpoints, $name);
+  @media (min-width: $value) {
+    @content;
+  }
+}
+
+@mixin breakpoint-down($name) {
+  $value: map-get($breakpoints, $name);
+  @media (max-width: ($value - 0.02px)) {
+    @content;
+  }
+}
+
+/* ── Flexbox Helpers ── */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Text Truncation ── */
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ── Container ── */
+@mixin container($max-width: var(--container-max-width)) {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+
+  @include breakpoint-up('md') {
+    padding-inline: var(--space-6);
+  }
+
+  @include breakpoint-up('xl') {
+    padding-inline: var(--space-8);
+  }
+}
+
+/* ── Visually Hidden (accessible) ── */
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Focus Ring ── */
+@mixin focus-ring($color: var(--color-primary-500), $offset: 2px) {
+  outline: 2px solid $color;
+  outline-offset: $offset;
+}
+
+/* ── Scrollbar Styling ── */
+@mixin custom-scrollbar($width: 6px, $track: transparent, $thumb: var(--border-default)) {
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $track;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: var(--radius-full);
+  }
+
+  scrollbar-width: thin;
+  scrollbar-color: $thumb $track;
+}
+
+/* ── Aspect Ratio (legacy fallback) ── */
+@mixin aspect-ratio($width, $height) {
+  aspect-ratio: #{$width} / #{$height};
+
+  @supports not (aspect-ratio: 1) {
+    &::before {
+      content: '';
+      float: left;
+      padding-top: calc(#{$height} / #{$width} * 100%);
+    }
+
+    &::after {
+      content: '';
+      display: block;
+      clear: both;
+    }
+  }
+}

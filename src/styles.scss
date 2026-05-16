@@ -1,0 +1,19 @@
+/* ============================================
+   Global Styles — Import Order Matters
+   ============================================ */
+
+// 1. Design tokens (CSS custom properties)
+@use 'styles/variables';
+
+// 2. CSS reset
+@use 'styles/reset';
+
+// 3. Typography (depends on variables)
+@use 'styles/typography';
+
+// 4. Shared animations
+@use 'styles/animations';
+
+// Note: _mixins.scss is NOT imported here — it's @use'd
+// inside individual component SCSS files where needed:
+//   @use 'styles/mixins' as *;
