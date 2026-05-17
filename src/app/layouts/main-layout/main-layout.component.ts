@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
-import { LoadingSpinnerComponent } from '@shared';
-import { LoadingService } from '@core';
+import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner/loading-spinner.component';
+import { LoadingService } from '../../core/services/loading.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -11,5 +11,5 @@ import { LoadingService } from '@core';
   styleUrl: './main-layout.component.scss',
 })
 export class MainLayoutComponent {
-  protected readonly loadingService = inject(LoadingService);
+  protected readonly loadingService: LoadingService = inject(LoadingService);
 }
